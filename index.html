@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Happy Birthday My Love 💕</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Quicksand:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div id="app">
+<canvas id="particles" style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;"></canvas>
+
+<!-- ═══ SCREEN 1: OTP ═══ -->
+<div class="screen active" id="otp-screen">
+  <div class="panda-wrap">
+    <svg class="panda" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="100" cy="130" rx="55" ry="50" fill="#fff" stroke="#222" stroke-width="2"/>
+      <circle cx="100" cy="80" r="45" fill="#fff" stroke="#222" stroke-width="2"/>
+      <circle cx="65" cy="42" r="18" fill="#222"/><circle cx="135" cy="42" r="18" fill="#222"/>
+      <circle cx="65" cy="42" r="9" fill="#444"/><circle cx="135" cy="42" r="9" fill="#444"/>
+      <ellipse cx="84" cy="78" rx="16" ry="14" fill="#222" transform="rotate(-10,84,78)"/>
+      <ellipse cx="116" cy="78" rx="16" ry="14" fill="#222" transform="rotate(10,116,78)"/>
+      <circle cx="84" cy="78" r="7" fill="#fff"/><circle cx="116" cy="78" r="7" fill="#fff"/>
+      <circle cx="86" cy="77" r="4" fill="#111"/><circle cx="118" cy="77" r="4" fill="#111"/>
+      <circle cx="87" cy="75" r="2" fill="#fff"/><circle cx="119" cy="75" r="2" fill="#fff"/>
+      <ellipse cx="100" cy="92" rx="8" ry="5" fill="#ffb7c5"/>
+      <path d="M92 98 Q100 108 108 98" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <ellipse cx="74" cy="94" rx="10" ry="6" fill="#ffb7c5" opacity="0.5"/>
+      <ellipse cx="126" cy="94" rx="10" ry="6" fill="#ffb7c5" opacity="0.5"/>
+      <ellipse cx="52" cy="135" rx="18" ry="12" fill="#222" transform="rotate(-30,52,135)"/>
+      <ellipse cx="148" cy="135" rx="18" ry="12" fill="#222" transform="rotate(30,148,135)"/>
+      <ellipse cx="100" cy="138" rx="30" ry="28" fill="#f9e4ec"/>
+      <text x="100" y="148" text-anchor="middle" font-size="22" fill="#ff6b9d">♥</text>
+      <ellipse cx="80" cy="175" rx="15" ry="20" fill="#222"/><ellipse cx="120" cy="175" rx="15" ry="20" fill="#222"/>
+      <ellipse cx="80" cy="185" rx="15" ry="10" fill="#444"/><ellipse cx="120" cy="185" rx="15" ry="10" fill="#444"/>
+    </svg>
+  </div>
+  <div class="otp-title">Enter Secret Code 🔐</div>
+  <div class="otp-sub">Hint: Your birthday date 💕</div>
+  <div class="otp-display">
+    <div class="otp-box" id="b0"></div>
+    <div class="otp-box" id="b1"></div>
+    <div class="otp-box" id="b2"></div>
+    <div class="otp-box" id="b3"></div>
+  </div>
+  <div class="otp-hint" id="otp-hint"></div>
+  <div class="keypad" style="margin-top:10px;">
+    <div class="key" onclick="kp('1')">1</div><div class="key" onclick="kp('2')">2</div><div class="key" onclick="kp('3')">3</div>
+    <div class="key" onclick="kp('4')">4</div><div class="key" onclick="kp('5')">5</div><div class="key" onclick="kp('6')">6</div>
+    <div class="key" onclick="kp('7')">7</div><div class="key" onclick="kp('8')">8</div><div class="key" onclick="kp('9')">9</div>
+    <div class="key" style="font-size:0.9rem;color:#c39bd3;" onclick="kp('*')">✦</div>
+    <div class="key" onclick="kp('0')">0</div>
+    <div class="key" style="font-size:0.9rem;color:#c39bd3;" onclick="kdel()">⌫</div>
+  </div>
+</div>
+
+<!-- ═══ SCREEN 1.5: VIDEO ═══ -->
+<div class="screen" id="video-screen">
+  <video id="surprise-video" playsinline webkit-playsinline autoplay controls
+    src="video.mp4" preload="metadata">
+  </video>
+  <div class="video-overlay">
+    <div class="video-heart-label">💕 A surprise just for you...</div>
+    <div class="video-progress-wrap">
+      <div class="video-progress-bar" id="video-progress-bar"></div>
+    </div>
+    <button class="video-skip-btn" id="video-skip-btn" onclick="goToCamera()">Skip ➜</button>
+  </div>
+</div>
+
+<!-- ═══ SCREEN 2: CAMERA ═══ CHANGE 1: real photo in reveal -->
+<div class="screen" id="camera-screen">
+  <button class="back-btn" onclick="nav('otp-screen')">← Back</button>
+  <div class="cam-wrap">
+    <div id="photo-reveal">
+      <div id="photo-reveal-inner">
+        <img src="IMG_20250501_124003.jpg" alt="You 💕" style="width:100%;height:100%;object-fit:cover;border-radius:10px;"/>
+      </div>
+    </div>
+    <div class="cam-title" id="cam-title">who is this beautiful? 😍</div>
+    <div class="cam-sub" id="cam-sub">Take your picture to find out...</div>
+    <svg class="instax-svg" viewBox="0 0 180 130" xmlns="http://www.w3.org/2000/svg">
+      <rect x="5" y="20" width="170" height="105" rx="14" fill="#7ecdd6" stroke="#5bb8c4" stroke-width="2"/>
+      <rect x="20" y="32" width="65" height="52" rx="8" fill="#3a9ab5" stroke="#2c7a91" stroke-width="1.5"/>
+      <rect x="33" y="38" width="38" height="38" rx="4" fill="#1a5f7a"/>
+      <circle cx="52" cy="57" r="12" fill="#0d3d55"/>
+      <circle cx="52" cy="57" r="6" fill="#1a7fa3"/>
+      <circle cx="48" cy="53" r="2" fill="#fff" opacity="0.4"/>
+      <rect x="25" y="56" width="14" height="10" rx="3" fill="#1a5f7a"/>
+      <rect x="95" y="28" width="72" height="18" rx="4" fill="rgba(255,255,255,0.15)"/>
+      <text x="131" y="41" text-anchor="middle" font-family="Arial" font-size="7" fill="#fff">instax mini SE</text>
+      <circle cx="155" cy="55" r="5" fill="#222"/>
+      <rect x="95" y="58" width="72" height="55" rx="6" fill="rgba(0,0,0,0.2)"/>
+    </svg>
+    <button class="click-btn" id="click-btn" onclick="doClick()">📷 Click!</button>
+    <button class="next-btn" id="cam-next-btn" onclick="nav('stars-screen')" style="display:none;margin-top:14px;">Continue ✨</button>
+  </div>
+</div>
+
+<!-- ═══ SCREEN 3: STARS ═══ -->
+<div class="screen" id="stars-screen">
+  <button class="back-btn" onclick="nav('camera-screen')">← Back</button>
+  <div id="stars-container" style="position:absolute;width:100%;height:100%;"></div>
+  <div class="stars-msg">✨ The universe conspired<br/>to bring you here ✨</div>
+  <button class="next-btn" onclick="nav('cake-screen')" style="margin-top:32px;position:relative;z-index:5;">Next 🎂</button>
+</div>
+
+<!-- ═══ SCREEN 4: CAKE ═══ -->
+<div class="screen" id="cake-screen">
+  <button class="back-btn" onclick="nav('stars-screen')">← Back</button>
+  <div class="cake-title">🌟 Make a Wish 🌟</div>
+  <svg class="cake-svg" id="cake-svg" viewBox="0 0 280 220" xmlns="http://www.w3.org/2000/svg">
+    <g id="flames">
+      <g class="candle-flame"><ellipse cx="53" cy="57" rx="6" ry="10" fill="#ffd700"/><ellipse cx="53" cy="54" rx="3" ry="6" fill="#ff6b00"/></g>
+      <g class="candle-flame" style="animation-delay:.08s"><ellipse cx="83" cy="52" rx="6" ry="10" fill="#ffd700"/><ellipse cx="83" cy="49" rx="3" ry="6" fill="#ff6b00"/></g>
+      <g class="candle-flame" style="animation-delay:.16s"><ellipse cx="113" cy="55" rx="6" ry="10" fill="#ffd700"/><ellipse cx="113" cy="52" rx="3" ry="6" fill="#ff6b00"/></g>
+      <g class="candle-flame" style="animation-delay:.12s"><ellipse cx="143" cy="49" rx="6" ry="10" fill="#ffd700"/><ellipse cx="143" cy="46" rx="3" ry="6" fill="#ff6b00"/></g>
+      <g class="candle-flame" style="animation-delay:.04s"><ellipse cx="173" cy="53" rx="6" ry="10" fill="#ffd700"/><ellipse cx="173" cy="50" rx="3" ry="6" fill="#ff6b00"/></g>
+      <g class="candle-flame" style="animation-delay:.2s"><ellipse cx="203" cy="57" rx="6" ry="10" fill="#ffd700"/><ellipse cx="203" cy="54" rx="3" ry="6" fill="#ff6b00"/></g>
+      <g class="candle-flame" style="animation-delay:.24s"><ellipse cx="233" cy="55" rx="6" ry="10" fill="#ffd700"/><ellipse cx="233" cy="52" rx="3" ry="6" fill="#ff6b00"/></g>
+    </g>
+    <rect x="45" y="60" width="16" height="55" rx="4" fill="#ffb7c5"/>
+    <rect x="75" y="55" width="16" height="60" rx="4" fill="#ffb7c5"/>
+    <rect x="105" y="58" width="16" height="57" rx="4" fill="#ffb7c5"/>
+    <rect x="135" y="52" width="16" height="63" rx="4" fill="#ffb7c5"/>
+    <rect x="165" y="56" width="16" height="59" rx="4" fill="#ffb7c5"/>
+    <rect x="195" y="60" width="16" height="55" rx="4" fill="#ffb7c5"/>
+    <rect x="225" y="58" width="16" height="57" rx="4" fill="#ffb7c5"/>
+    <rect x="20" y="115" width="240" height="40" rx="10" fill="#ff6b9d"/>
+    <path d="M20 115 Q40 98 60 115 Q80 98 100 115 Q120 98 140 115 Q160 98 180 115 Q200 98 220 115 Q240 98 260 115" fill="#ffb7c5" opacity="0.5"/>
+    <rect x="20" y="115" width="240" height="60" fill="#b2f5ea"/>
+    <path d="M20 115 Q40 130 60 115 Q80 130 100 115 Q120 130 140 115 Q160 130 180 115 Q200 130 220 115 Q240 130 260 115" fill="#e0faf5"/>
+    <rect x="10" y="170" width="260" height="40" rx="10" fill="#7bdfd0"/>
+    <ellipse cx="140" cy="210" rx="130" ry="15" fill="#5cc4b5"/>
+  </svg>
+  <button class="blow-btn" id="blow-btn" onclick="doBlow()">💨 BLOW</button>
+</div>
+
+<!-- ═══ SCREEN 5: HBD ═══ CHANGE 5: blurred background image -->
+<div class="screen" id="hbd-screen">
+  <button class="back-btn" onclick="nav('cake-screen')">← Back</button>
+  <div class="hbd-bg-img" style="background-image:url('IMG_20260104_181728.jpg');"></div>
+  <div class="hearts-rain" id="hearts-rain"></div>
+  <div style="z-index:5;text-align:center;padding:0 20px;position:relative;">
+    <div style="font-size:3.2rem;margin-bottom:8px;">🌹</div>
+    <div class="hbd-text" id="hbd-l1" style="opacity:0;transition:opacity 1s ease;">happy birthday</div>
+    <div class="hbd-love" id="hbd-l2" style="opacity:0;transition:opacity 1s ease;">my friend 💕</div>
+    <div id="hbd-l3" style="opacity:0;transition:opacity 1s ease;margin-top:14px;font-size:0.9rem;color:#fff;letter-spacing:1px;text-shadow:0 1px 8px rgba(0,0,0,0.6);">You're my nothing 😂😂🤣🤣</div>
+  </div>
+  <button class="next-btn" id="hbd-next" onclick="nav('gift-screen')" style="opacity:0;transition:opacity 1s ease;margin-top:28px;position:relative;z-index:5;">
+    Open your gifts 🎁
+  </button>
+</div>
+
+<!-- ═══ SCREEN 6: GIFTS ═══ CHANGE 6: Our Song section removed -->
+<div class="screen" id="gift-screen">
+  <button class="back-btn" onclick="nav('hbd-screen')">← Back</button>
+  <div class="gift-title">✨ Gifts for you ✨</div>
+  <div class="gift-grid">
+    <div class="gift-card" onclick="nav('soul-screen')">
+      <div class="gift-icon">💌</div>
+      <div class="gift-label">Friendship Letter</div>
+    </div>
+    <div class="gift-card" onclick="nav('final-hbd-screen')">
+      <div class="gift-icon">📷</div>
+      <div class="gift-label">Our Memories</div>
+    </div>
+    <div class="gift-card" onclick="nav('story-screen')">
+      <div class="gift-icon">📖</div>
+      <div class="gift-label">Our Story</div>
+    </div>
+  </div>
+  <div style="margin-top:22px;font-family:'Dancing Script',cursive;font-size:0.95rem;color:#c39bd3;text-align:center;">Tap any gift 💫</div>
+</div>
+
+<!-- ═══ SCREEN 7: SOULMATE ═══ -->
+<div class="screen" id="soul-screen">
+  <button class="back-btn" onclick="nav('gift-screen')">← Back</button>
+  <div style="max-width:380px;width:90%;padding:10px 0;">
+    <div class="polaroid">
+      <div class="polaroid-inner"><img src="IMG-20260222-WA0028.jpg" alt="" style="width:130px; height:130px; object-fit:cover;"></div>
+      <div class="polaroid-caption">Favorite panda 💕 ↗</div>
+    </div>
+    <div class="soul-title">the girl who proved "friendship"</div>
+    <div class="soul-body">A person with whom you feel an instant connection the moment you meet — a bond so natural and effortless that it feels like you’ve known them forever. As time passes, that connection grows into something strong, unbreakable, and real… making you realize that this kind of friendship is rare, and nothing you’ve had before ever felt quite like this.</div>
+    <div style="text-align:right;margin-top:10px;font-family:'Dancing Script',cursive;color:#c2185b;font-size:0.95rem;">— our fav memory of u 💙</div>
+  </div>
+  <button class="next-btn" onclick="nav('letter-screen')" style="margin-top:18px;">Read the letter 💌</button>
+</div>
+
+<!-- ═══ SCREEN 8: LOVE LETTER ═══ CHANGE 2: image added inside letter -->
+<div class="screen" id="letter-screen">
+  <button class="back-btn" onclick="nav('soul-screen')">← Back</button>
+  <div class="letter-card">
+    <div class="stamp">💕</div>
+    <div class="letter-title">A Love Letter</div>
+    <div class="letter-photo-wrap">
+      <img src="Snapchat-579423368.jpg" alt="My love 💕" class="letter-photo"/>
+    </div>
+    <div class="letter-to">To: <span style="font-weight:600;">Kushoo</span></div>
+    <div class="letter-from">From: <span style="color:#ff6b9d;">Aman</span></div>
+    <div style="height:1px;background:linear-gradient(90deg,transparent,#e91e63,transparent);margin:10px 0;"></div>
+    <div style="font-family:'Dancing Script',cursive;font-size:1.05rem;color:#c2185b;margin-bottom:8px;">My friend, Kushoo</div>
+    <div class="letter-body">My friend, ever since you came into my life, everything feels brighter and more meaningful — your smile gives me peace, your voice brings me joy, and your presence makes every moment feel complete. I carry you in my heart always, and no matter where life takes us, my frienship for you will only grow stronger.</div>
+    <div class="letter-sign">— your love 💕</div>
+  </div>
+  <button class="next-btn" onclick="nav('gift-screen')" style="margin-top:18px;">More for you 🎁</button>
+</div>
+
+<!-- ═══ SCREEN 9: MEMORIES ═══ CHANGES 3 & 7: all available real photos -->
+<div class="screen" id="final-hbd-screen">
+  <button class="back-btn" onclick="nav('gift-screen')">← Back</button>
+  <div class="memories-wrap">
+    <div style="font-family:'Playfair Display',serif;font-size:0.82rem;color:#9b59b6;letter-spacing:2px;margin-bottom:5px;text-align:center;">I love you more than words can express.</div>
+    <div style="font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;color:#c2185b;line-height:1.1;margin-bottom:8px;text-align:center;">HAPPY BIRTHDAY,<br/>MY LOVE.</div>
+    <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:0.82rem;color:#888;margin-bottom:4px;text-align:center;">May our love continue to blossom and flourish forever.</div>
+    <div style="font-family:'Dancing Script',cursive;font-size:1rem;color:#9b59b6;margin-bottom:12px;text-align:center;">With all my heart, 💕</div>
+    <div class="memories-grid">
+      <div class="mem-photo"><img src="IMG_20250722_190506.jpg" alt="memory"/></div>
+      <div class="mem-photo"><img src="IMG_20251031_163140.jpg" alt="memory"/></div>
+      <div class="mem-photo"><img src="IMG-20250927-WA0034.jpg" alt="memory"/></div>
+      <div class="mem-photo"><img src="IMG-20260222-WA0028.jpg" alt="memory"/></div>
+      <div class="mem-photo"><img src="Snapchat-1417803305.jpg" alt="memory"/></div>
+      <div class="mem-photo"><img src="IMG_20251031_163140.jpg" alt="memory"/></div>
+      <div class="mem-photo"><img src="IMG_20250112_170231__1_.jpg" alt="memory"/></div>
+      <div class="mem-photo"><img src="IMG_20260104_181728.jpg" alt="memory"/></div>
+    </div>
+    <div style="font-family:'Dancing Script',cursive;font-size:0.9rem;color:#9b59b6;margin-top:8px;text-align:center;">Best Moments 💙</div>
+  </div>
+  <button class="next-btn" onclick="nav('gift-screen')" style="margin-top:12px;flex-shrink:0;">Back to gifts 🎁</button>
+</div>
+
+<!-- ═══ SCREEN 10: STORY BOOK ═══ CHANGE 4: PDF embed -->
+<div class="screen" id="story-screen">
+  <button class="back-btn" onclick="nav('gift-screen')">← Back</button>
+  <div style="font-family:'Dancing Script',cursive;font-size:1.6rem;color:#ff8fb1;text-align:center;margin-bottom:8px;margin-top:56px;">📖 Our Story</div>
+  <div style="color:#c39bd3;font-size:0.82rem;text-align:center;margin-bottom:14px;">"Every page is a memory I treasure forever 💕"</div>
+  <div class="story-pdf-wrap">
+    <object data="story.pdf" type="application/pdf" class="story-pdf">
+      <div class="story-pdf-fallback">
+        <div style="font-size:3rem;margin-bottom:12px;">📄</div>
+        <div style="font-family:'Dancing Script',cursive;font-size:1.2rem;color:#c2185b;margin-bottom:8px;">Our Story Book</div>
+        <div style="font-size:0.82rem;color:#888;margin-bottom:16px;">Your device cannot display the PDF inline.</div>
+        <a href="story.pdf" download class="next-btn" style="text-decoration:none;font-size:0.9rem;padding:12px 28px;">Download 📥</a>
+      </div>
+    </object>
+  </div>
+</div>
+
+</div><!-- #app -->
+<script src="script.js"></script>
+</body>
+</html>
